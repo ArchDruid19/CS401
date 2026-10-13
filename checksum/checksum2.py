@@ -1,8 +1,10 @@
 MAX_16_BIT = 65535
 
+
 def print_checksum_vals(checksum_vals: list):
     print(f"ORG:{checksum_vals[0]:016b}({hex(checksum_vals[0])})")
     print(f"CHK:{checksum_vals[1]:016b}({hex(checksum_vals[1])})")
+
 
 def get_checksum_vals(ascii_words: list):
     total = 0
@@ -20,11 +22,11 @@ def get_checksum_vals(ascii_words: list):
     return [total, ~total & 0b1111111111111111]
 
 
-def checksum(word: str):
-    word_len = len(word)
+def get_16bit_checksum(data: str):
+    word_len = len(data)
     ascii_words = []
 
-    for chr in word:
+    for chr in data:
         ascii_words.append(ord(chr))
 
     # If the word has an odd length, we make it
@@ -39,6 +41,7 @@ def checksum(word: str):
     i = 0
     while i < reps:
         tmp = int(f"{ascii_words[0]:08b}{ascii_words[1]:08b}", 2)
+        print(tmp)
         # Pop out 2 (m) elements from the front and add
         # them to a the temp group
         for t in range(0, 2):
@@ -47,12 +50,13 @@ def checksum(word: str):
         i += 1
 
     sums = get_checksum_vals(ascii_words)
+    print(sums)
     print(True if sum(sums) == MAX_16_BIT else False)
     print_checksum_vals(sums)
 
 
 def main():
-    checksum("TEST")
+    get_16bit_checksum("Hello")
     pass
 
 

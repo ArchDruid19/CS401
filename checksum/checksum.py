@@ -1,43 +1,74 @@
-import math as m
+MAX_16_BIT_VALUE: int = 65535
 
 
-def compute_checksum(word: str):
-    odd_col = []
-    even_col = []
+def print_groups(groups: list):
+    for grp in groups:
+        print(grp)
+        # Shift right 8 bits to get the first ascii byte
+        first_let = grp >> 8
+        # Set first 8 bits so they are all 0, and
+        # preserve the last 8 bits by masking with 0xFF
+        second_let = grp & 0b0000000011111111
+        print(chr(first_let), chr(second_let))
+
+
+def get_int16(first_ascii: int, second_ascii) -> int:
+    # Put the first ascii byte at the beginning by shifting
+    # left 8 bits, then OR the second ascii byte so its added to
+    # the end
+    comp_int = (first_ascii << 8) | second_ascii
+    print(comp_int)
+    return comp_int
+
+
+def group_by_16bit(data: str):
+    groups: int = []
+    data_len = len(data)
+
+    reps = int(data_len / 2)
+
     i = 0
+    j = 0
 
-    while i < len(word):
-        if i % 2 == 0:
-            even_col.append(ord(word[i]))
-        else:
-            odd_col.append(ord(word[i]))
+    while i < reps:
+        groups.append(get_int16(ord(data[j]), ord(data[j + 1])))
         i += 1
+        j += 2
 
-    odd_len = len(odd_col)
-    even_len = len(even_col)
+    if data_len % 2 != 0:
+        groups.append(get_int16(ord(data[j]), 0))
 
-    if even_len < odd_len:
-        even_col.append(0)
-    elif odd_len < even_len:
-        odd_col.append(0)
+    return groups
 
-    even_byte = sum(even_col)
-    odd_byte = sum(odd_col)
-    normal_bytes = f"{even_byte:08b}{odd_byte:08b}"
 
-    # 1's complement of the two values using a 16-bit mask
-    reverse_bytes = f"{(~int(normal_bytes, 2)) & 0b1111111111111111:016b}"
+def perform_1_comp_addition(groups: list) -> int:
+    total = 0
+    for item in groups:
+        total += item
 
-    print(normal_bytes + ":" + hex(int(normal_bytes, 2)))
-    print(reverse_bytes + ":" + hex(int(reverse_bytes, 2)))
-    print(int(normal_bytes, 2) & int(reverse_bytes, 2))
+        # wrap around addition to avoid 16 bit overflow
+        if total > 0xFFFF:
+            total = (total - (0xFFFF + 1)) + 1
 
-    return
+    print(total)
+    return total
+
+
+def get_checksum(data: str):
+    groups_16bit = group_by_16bit(data)
+    original = perform_1_comp_addition(groups_16bit)
+    checksum = ~original & 0xFFFF
+
+    print(True if original + checksum == 0xFFFF else False)
+
+    return checksum
 
 
 def main():
-    print(compute_checksum("TEST"))
-    # print(bin(ord("T")))
+    # groups = group_by_16bit("Hello")
+    # print_groups(groups)
+    # print(perform_1_comp_addition(groups))
+    get_checksum("HELLO")
     pass
 
 

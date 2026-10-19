@@ -1,0 +1,172 @@
+HTTP/1.1 200 OK
+Date: Mon, 19 Oct 2026 05:23:29 GMT
+Server: Apache
+Upgrade: h2,h2c
+Connection: Upgrade, close
+Last-Modified: Thu, 09 Feb 2023 19:07:35 GMT
+Accept-Ranges: bytes
+Content-Length: 6962
+Content-Type: text/html
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+
+<head>
+<meta name="keywords" content="frankenmuthwelding welding fabricating aluminum stainless machinefabs industrial fabs">
+<meta name="description" content="Frankenmuth Welding And Fabricating industrial, machine and custom fabricators.">
+<meta name="generator" content="CoffeeCup Visual Site Designer, Version 6.0 Build 6 for Windows">
+
+<meta http-equiv="Content-Type" content="text/html;charset=ISO-8859-1">
+
+<!-- 
+     This Website was created with CoffeeCup Visual Site Designer.
+     Copyright 2009, CoffeeCup Software, Inc.
+     http://www.coffeecup.com
+//-->
+<title> Frankenmuth Welding & Fabricating Inc. </title>
+
+<style type="text/css">
+.textstyle0 {font-family:Bookman Old Style;font-weight:bold;font-style:normal;font-size:14pt;text-decoration:none;color:#ff0000;}
+.textstyle1 {font-family:Bookman Old Style;font-weight:bold;font-style:normal;font-size:14pt;text-decoration:none;color:#008000;}
+.textstyle2 {font-family:Bookman Old Style;font-weight:bold;font-style:normal;font-size:14pt;text-decoration:none;color:#800040;}
+</style>
+
+<style type="text/css">
+div.Object633 { position:absolute; top:143px; left:162px; z-index:0; }
+div.Object633 table { width: auto; }
+div.Object634 { position:absolute; top:40px; left:56px; z-index:1; }
+div.Object634 table { width: auto; }
+div.Object635 { position:absolute; top:698px; left:15px; z-index:2; }
+div.Object635 table { width: auto; }
+div.Object636 { position:absolute; top:728px; left:163px; z-index:3; }
+div.Object636 table { width: auto; }
+div.Object637 { position:absolute; top:136px; left:15px; z-index:4; }
+div.Object637 table { width: auto; }
+div.Object638 { position:absolute; top:178px; left:15px; z-index:5; }
+div.Object638 table { width: auto; }
+div.Object639 { position:absolute; top:293px; left:15px; z-index:6; }
+div.Object639 table { width: auto; }
+div.Object640 { position:absolute; top:356px; left:15px; z-index:7; }
+div.Object640 table { width: auto; }
+div.Object641 { position:absolute; top:259px; left:15px; z-index:8; }
+div.Object641 table { width: auto; }
+div.Object642 { position:absolute; top:420px; left:15px; z-index:9; }
+div.Object642 table { width: auto; }
+div.Object643 { position:absolute; top:484px; left:15px; z-index:10; }
+div.Object643 table { width: auto; }
+div.Object644 { position:absolute; top:554px; left:16px; z-index:11; }
+div.Object644 table { width: auto; }
+div.Object645 { position:absolute; top:642px; left:15px; z-index:10; }
+div.Object645 table { width: auto; }
+</style>
+
+
+<!-- centering -->
+<style type="text/css">
+body {
+ margin: 0px;
+ padding : 0px;
+ text-align: center;
+ height: 100%;
+ width: 100%;
+ background-color: #000000;
+}
+
+
+a:link {
+ color: #0000ff;
+}
+
+
+a:visited  {
+ color: #800080;
+}
+
+</style>
+<!-- --------- -->
+
+
+
+<!-- centering -->
+<style type="text/css">
+#container { position:relative; margin: 0px auto 0 auto; height: 100%; width:1024px; text-align:left; padding-left:0px;}
+</style>
+
+
+<!-- centering -->
+<!-- --------- -->
+
+</head>
+
+<body  >
+
+
+<!-- centering -->
+<div id="container">
+<!-- --------- -->
+
+<table style="height:850px;" width="1024" border=0 cellspacing=0 cellpadding=0>
+<tr>
+<td>
+<br>
+</td>
+</tr>
+</table>
+
+<div class="Object633"><img style="border:none;" src="files/fwf building 2.JPG"  alt="" width=819 height=524></div>
+
+<div class="Object634"><img style="border:none;" src="files/IMG_1.jpg"  alt="" width=919 height=55></div>
+
+<div class="Object635"><table border=0 cellspacing=0 cellpadding=0><tr><td valign="top" align="left"><div class="text-align:left;margin-left:0px;text-indent:0px;"><span class="textstyle0"><a href="contacts.html">Contacts<br>
+</a></span></div></td></tr></table></div>
+
+<div class="Object636"><table border=0 cellspacing=0 cellpadding=0><tr><td valign="top" align="left"><div class="text-align:left;margin-left:0px;text-indent:0px;"><span class="textstyle1"> Frankenmuth Welding &#38; Fabricating Inc. is an industrial and custom fabrication <br>
+shop located near Saginaw Michigan. We have specialized in industrial machine and <br>
+chemical processing fabrications for 25 years.<br>
+We work with many types of material including hot rolled steel, tool steel, stainless <br>
+steel, aluminum, alloy 20, hastalloy, and 2205 duplex.<br>
+</span></div></td></tr></table></div>
+
+<div class="Object637"><table border=0 cellspacing=0 cellpadding=0><tr><td valign="top" align="left"><div class="text-align:left;margin-left:0px;text-indent:0px;"><span class="textstyle0"><a href="caps.html">Capabilities<br>
+</a></span></div></td></tr></table></div>
+
+<div class="Object638"><table border=0 cellspacing=0 cellpadding=0><tr><td valign="top" align="left"><div class="text-align:left;margin-left:0px;text-indent:0px;"><span class="textstyle0"><a href="hrmachbase.html">Hot Rolled<br>
+Machine <br>
+Bases<br>
+</a></span></div></td></tr></table></div>
+
+<div class="Object639"><table border=0 cellspacing=0 cellpadding=0><tr><td valign="top" align="left"><div class="text-align:left;margin-left:0px;text-indent:0px;"><span class="textstyle0"><a href="platforms.html">Platforms <br>
+&#38; Catwalks<br>
+</a></span></div></td></tr></table></div>
+
+<div class="Object640"><table border=0 cellspacing=0 cellpadding=0><tr><td valign="top" align="left"><div class="text-align:left;margin-left:0px;text-indent:0px;"><span class="textstyle2"><a href="aluminum.html">Aluminum <br>
+Fabrication<br>
+</a></span></div></td></tr></table></div>
+
+<div class="Object641"><table border=0 cellspacing=0 cellpadding=0><tr><td valign="top" align="left"><div class="text-align:left;margin-left:0px;text-indent:0px;"><span class="textstyle2"><a href="hoppers.html">Stone Hoppers<br>
+</a></span></div></td></tr></table></div>
+
+<div class="Object642"><table border=0 cellspacing=0 cellpadding=0><tr><td valign="top" align="left"><div class="text-align:left;margin-left:0px;text-indent:0px;"><span class="textstyle2"><a href="ssbase.html">Stainless <br>
+Machine Base<br>
+</a></span></div></td></tr></table></div>
+
+<div class="Object643"><table border=0 cellspacing=0 cellpadding=0><tr><td valign="top" align="left"><div class="text-align:left;margin-left:0px;text-indent:0px;"><span class="textstyle2"><a href="sshousings.html">Stainless <br>
+Housings<br>
+</a></span></div></td></tr></table></div>
+
+<div class="Object644"><table border=0 cellspacing=0 cellpadding=0><tr><td valign="top" align="left"><div class="text-align:left;margin-left:0px;text-indent:0px;"><span class="textstyle2"><a href="vacuumchambers.html">Stainless <br>
+Vacuum <br>
+Chambers<br>
+</a></span></div></td></tr></table></div>
+
+<div class="Object645"><table border=0 cellspacing=0 cellpadding=0><tr><td valign="top" align="left"><div class="text-align:left;margin-left:0px;text-indent:0px;"><span class="textstyle2"><a href="waterjet.html">
+Water Jet <br>
+Cutting<br>
+</a></span></div></td></tr></table></div>
+</div>
+<!-- --------- -->
+
+
+
+</body>
+</html>

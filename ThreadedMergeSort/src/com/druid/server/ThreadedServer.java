@@ -18,65 +18,43 @@ public class ThreadedServer {
     public static void main(String[] args) {
         ServerSocket servSock = null;
         String[] numsFromFile = null;
+        int numberOfClients = 3;
+        DataChunker dc = new DataChunker(":");
+
         try {
             numsFromFile = readFileToArray("test_nums.txt");
-            String[] chunkedData = chunkData(numsFromFile, 2);
+            String[] chunkedData = dc.chunkData(numsFromFile, numberOfClients);
             debugPrintStringArray(chunkedData);
 
             servSock = new ServerSocket(12456);
 
-            while (true) {
+            for (int i = 0; i < numberOfClients; i++) {
                 Socket conSock = servSock.accept();
                 System.out.println(String.format("Accepted Connection From [%s:%s]",
                         conSock.getInetAddress().getHostAddress(), conSock.getPort()));
 
-                ClientHandler ch = new ClientHandler(conSock, numsToMerge, "");
+                ClientHandler ch = new ClientHandler(conSock, numsToMerge, chunkedData[i], ":");
                 Thread chThread = new Thread(ch);
 
                 clientThreads.add(chThread);
                 chThread.start();
             }
+
+            for (Thread t : clientThreads) {
+                t.join();
+            }
+
+            List<Integer> tmp = convertStringToIntAry(numsToMerge.get(0));
+            for (int i = 1; i < numsToMerge.size(); i++) {
+                tmp = merge(tmp, convertStringToIntAry(numsToMerge.get(i)));
+            }
+
+            printAry(tmp);
         } catch (Exception e) {
-            // TODO: handle exception
+            e.printStackTrace();
+        } finally {
+
         }
-    }
-
-    public static String[] chunkData(String[] data, int numOfChunks) {
-        StringBuilder[] chunkedData = new StringBuilder[numOfChunks];
-        int itemsPerChunk = data.length / numOfChunks;
-        int remainingItems = data.length % numOfChunks;
-        int k = 0;
-
-        for (int i = 0; i < numOfChunks; i++) {
-            chunkedData[i] = sliceData(data, k, k + itemsPerChunk);
-            k = k + itemsPerChunk;
-        }
-
-        // Divide any remaining items among the chunkedData
-        for (int i = 0; i < remainingItems; i++) {
-            chunkedData[i].append(" ");
-            chunkedData[i].append(data[k]);
-            k++;
-        }
-
-        // Convert StringBuilder array to String array
-        String[] builtStrings = new String[chunkedData.length];
-
-        for (int i = 0; i < builtStrings.length; i++) {
-            builtStrings[i] = chunkedData[i].toString();
-        }
-
-        return builtStrings;
-    }
-
-    public static StringBuilder sliceData(String[] data, int startIDX, int endIDX) {
-        StringBuilder slice = new StringBuilder();
-        for (int i = startIDX; i < endIDX; i++) {
-            slice.append(" ");
-            slice.append(data[i]);
-        }
-
-        return slice;
     }
 
     public static String[] readFileToArray(String fileName) throws FileNotFoundException {
@@ -88,7 +66,51 @@ public class ThreadedServer {
 
     public static void debugPrintStringArray(String[] data) {
         for (int i = 0; i < data.length; i++) {
-            System.out.println("Chunk " + (i + 1) + ":" + data[i]);
+            System.out.println("Chunk " + (i + 1) + ": " + data[i]);
+        }
+    }
+
+    public static List<Integer> convertStringToIntAry(String sortedChunk) {
+        String[] splitChunk = sortedChunk.split(":");
+
+        List<Integer> intChunk = new ArrayList<>();
+        for (int i = 0; i < splitChunk.length; i++) {
+            intChunk.add(Integer.parseInt(splitChunk[i]));
+        }
+
+        return intChunk;
+    }
+
+    public static List<Integer> merge(List<Integer> a1, List<Integer> a2) {
+        List<Integer> out = new ArrayList<>();
+        int i = 0;
+        int j = 0;
+        while (i < a1.size() && j < a2.size()) {
+            if (a1.get(i) <= a2.get(j)) {
+                out.add(a1.get(i));
+                i++;
+            } else {
+                out.add(a2.get(j));
+                j++;
+            }
+        }
+
+        while (i < a1.size()) {
+            out.add(a1.get(i));
+            i++;
+        }
+
+        while (j < a2.size()) {
+            out.add(a2.get(j));
+            j++;
+        }
+
+        return out;
+    }
+
+    public static void printAry(List<Integer> ary) {
+        for (Integer i : ary) {
+            System.out.println(i);
         }
     }
 }
